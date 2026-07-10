@@ -5,7 +5,11 @@ export function usePrefersReducedMotion() {
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mediaQuery.matches);
+    
+    // Defer the state setting to avoid synchronous setState in the effect body
+    const timeoutId = setTimeout(() => {
+      setPrefersReducedMotion(mediaQuery.matches);
+    }, 0);
 
     const listener = (event: MediaQueryListEvent) => {
       setPrefersReducedMotion(event.matches);
@@ -13,9 +17,11 @@ export function usePrefersReducedMotion() {
 
     mediaQuery.addEventListener("change", listener);
     return () => {
+      clearTimeout(timeoutId);
       mediaQuery.removeEventListener("change", listener);
     };
   }, []);
 
   return prefersReducedMotion;
 }
+

@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { useCardInteraction } from "@/hooks/useCardInteraction";
 import { skills, Skill } from "@/data/skillsData";
 import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, Briefcase, Award, CheckCircle, ChevronDown } from "lucide-react";
+import { Calendar, Briefcase, Award, ChevronDown } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 
 // Dynamic details database mapping for expanded cards
@@ -138,7 +138,7 @@ const skillDetailsMap: Record<string, { years: string; projects: string[]; libra
 };
 
 function SkillIcon({ name, className }: { name: string; className?: string }) {
-  const IconComponent = (LucideIcons as any)[name] || LucideIcons.Code;
+  const IconComponent = (LucideIcons as Record<string, React.ComponentType<{ className?: string }>>)[name] || LucideIcons.Code;
   return <IconComponent className={className} />;
 }
 
@@ -160,7 +160,7 @@ function SkillCard({
 
   return (
     <div
-      ref={cardRef as any}
+      ref={cardRef}
       onClick={onToggle}
       className={`interactive-card relative overflow-hidden rounded-xl border p-6 text-left shadow-lg transition-all duration-300 ease-out cursor-pointer ${
         isExpanded ? "border-accent-cyan/30 bg-white/[0.04]" : "border-white/5 bg-white/[0.02]"
@@ -244,7 +244,7 @@ function SkillCard({
                   Engineer_Notes.log
                 </span>
                 <p className="text-[10px] font-sans text-neutral-400 italic leading-relaxed">
-                  "{details.fact}"
+                  &ldquo;{details.fact}&rdquo;
                 </p>
               </div>
             </motion.div>

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { projects, Project } from "@/data/projectsData";
-import { Search, ArrowRight, FolderCode, BookOpen, Layers } from "lucide-react";
+import { Search, ArrowRight, FolderCode, Layers } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCardInteraction } from "@/hooks/useCardInteraction";
 
@@ -18,7 +18,7 @@ function ProjectCard({ project, index, onClick }: ProjectCardProps) {
 
   return (
     <motion.div
-      ref={cardRef as any}
+      ref={cardRef}
       layout
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
