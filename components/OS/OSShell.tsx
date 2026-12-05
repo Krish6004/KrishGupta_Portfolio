@@ -119,7 +119,7 @@ export default function OSShell({ children, onSearchClick, isAiOpen, setIsAiOpen
     let reply = "";
 
     if (normalized.includes("project")) {
-      reply = "Krish has built several predictive pipelines. Key repositories: 1. Smart Attendance System (Biometric Face Recognition & Liveness Checks); 2. AI Resume Screening System (FastAPI & SBERT embeddings); 3. Real-time notice boards (Socket.io). Hover/click the cards in the Projects section to explore detailed case studies!";
+      reply = "Krish has built production AI & full-stack systems including: 1. DocMind AI (Hybrid RAG with Dense + BM25 + RRF & Gemini APIs); 2. Know Your Market (EvolveGCN, PCMCI+, change point detection & LLM risk briefs); 3. ShareBox (JWT + Cloudinary + QR file-sharing MERN platform); 4. Coastal Guardian (CLIP + CNN marine pollution detection); 5. Smart Attendance System (OpenCV, Face Recognition & Flask). Click any card in Selected Works to view its full case study!";
     } else if (normalized.includes("skill") || normalized.includes("tech")) {
       reply = "His skillset spans Python (FastAPI, Scikit-Learn, PyTorch), JavaScript/TypeScript (React, Next.js, Node, Three.js), database setups (Postgres, MongoDB), and cloud/infra pipelines (Docker, Git, Firebase).";
     } else if (normalized.includes("resume") || normalized.includes("cv")) {

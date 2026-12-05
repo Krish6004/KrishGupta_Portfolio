@@ -11,21 +11,21 @@ import * as LucideIcons from "lucide-react";
 const skillDetailsMap: Record<string, { years: string; projects: string[]; libraries?: string; fact: string }> = {
   "Python": {
     years: "3 Years",
-    projects: ["Smart Attendance System", "AI Resume Screening System"],
+    projects: ["DocMind AI", "Know Your Market", "Coastal Guardian", "Smart Attendance System"],
     libraries: "NumPy, Pandas, Scikit-Learn, PyTorch, FastAPI, OpenCV",
-    fact: "My core language of choice. I use it for computer vision, training classifiers, and setting up async REST servers."
+    fact: "My core language of choice. I use it for RAG pipelines, graph/causal ML, computer vision, and async REST servers."
   },
   "Data Analysis": {
     years: "2 Years",
-    projects: ["Smart Attendance System", "AI Resume Screening System"],
+    projects: ["Know Your Market", "Coastal Guardian"],
     libraries: "Pandas, NumPy, Matplotlib, Seaborn, SciPy",
-    fact: "Experienced in exploratory data analysis (EDA), statistical inference, and creating interactive charts to reveal trends."
+    fact: "Experienced in exploratory data analysis (EDA), time-series diagnostics, and statistical inference."
   },
   "Data Engineering": {
     years: "2 Years",
-    projects: ["AI Resume Screening System API", "Real-time Community Board database routing"],
-    libraries: "Apache Spark, SQL (Postgres), Docker, ETL pipelines",
-    fact: "Focused on building reliable data pipelines, optimizing relational schema indexes, and structuring streaming integrations."
+    projects: ["DocMind AI Ingestion Pipeline", "Know Your Market Time-Series"],
+    libraries: "SQLite, ETL pipelines, Vector/BM25 Indexing, Docker",
+    fact: "Focused on building reliable document/data pipelines, optimizing schema indexes, and structuring retrieval workflows."
   },
   "Java": {
     years: "2 Years",
@@ -35,49 +35,49 @@ const skillDetailsMap: Record<string, { years: string; projects: string[]; libra
   },
   "Machine Learning": {
     years: "2 Years",
-    projects: ["Smart Attendance System", "AI Resume Screening System"],
-    libraries: "Scikit-Learn, XGBoost, SMOTE",
-    fact: "Fascinated by predictive decision borders. Experienced in cross-validating classification models and feature tuning."
+    projects: ["Know Your Market", "Smart Attendance System"],
+    libraries: "Scikit-Learn, XGBoost, PCMCI+, Change Point Detection",
+    fact: "Fascinated by predictive and causal modeling. Experienced in cross-validating models, regime detection, and feature tuning."
   },
   "Deep Learning": {
     years: "1.5 Years",
-    projects: ["Neural Image Classifiers", "Sequence Forecasters"],
-    libraries: "PyTorch, Torchvision, CNN layers",
-    fact: "Investigated convolutional layers (CNNs) for image feature detection and dense layers mapping representations."
+    projects: ["Know Your Market (EvolveGCN)", "Coastal Guardian (CLIP + CNN)"],
+    libraries: "PyTorch, Torchvision, CLIP, CNN layers",
+    fact: "Applied temporal graph neural networks (EvolveGCN) and convolutional/multimodal vision models for real-world inference."
   },
   "Natural Language Processing": {
     years: "1.5 Years",
-    projects: ["AI Resume Screening System"],
-    libraries: "SentenceTransformers, NLTK, cosine-similarity",
-    fact: "Fascinated by text mapping models. Specialized in generating SBERT vector embeddings to measure semantic matches."
+    projects: ["DocMind AI", "Know Your Market (LLM Narrator)"],
+    libraries: "Gemini APIs, Dense Embeddings, BM25, RRF",
+    fact: "Specialized in hybrid RAG pipelines (Dense + BM25 + RRF) and grounded LLM explanation systems with verifiable citations."
   },
   "Scikit-Learn": {
     years: "2 Years",
-    projects: ["AI Resume Screening System"],
+    projects: ["Know Your Market", "Smart Attendance System"],
     libraries: "GridSearchCV, Random Forests, SVMs",
     fact: "My go-to tool for training diagnostic pipelines and extracting feature rankings."
   },
   "PyTorch": {
     years: "1.5 Years",
-    projects: ["Deep Neural Networks Labs"],
+    projects: ["Know Your Market (EvolveGCN)", "Coastal Guardian (CNN)"],
     libraries: "Autograd, DataLoader, Tensor manipulations",
     fact: "Fascinated by gradient descent controls and custom neural layers routing configurations."
   },
   "Next.js / React": {
     years: "2 Years",
-    projects: ["KRISH AI OS (v1 & v2)", "Real-time Community Board"],
-    libraries: "App Router, Server Actions, Client Hooks",
-    fact: "Allows me to build high-performance Web apps with fast initial loads and fluid page transitions."
+    projects: ["DocMind AI", "ShareBox", "KRISH AI OS"],
+    libraries: "App Router, React Hooks, Client State",
+    fact: "Allows me to build high-performance Web apps with fast initial loads and fluid UI transitions."
   },
   "Tailwind CSS": {
     years: "2 Years",
-    projects: ["KRISH AI OS (v1 & v2)", "Real-time Community Board"],
+    projects: ["DocMind AI", "ShareBox", "KRISH AI OS"],
     libraries: "Tailwind v4 theme configurations",
     fact: "Crucial for writing lightweight, responsive, and highly customized layouts without bloated style frameworks."
   },
   "Framer Motion / GSAP": {
     years: "2.5 Years",
-    projects: ["KRISH AI OS (v1 & v2)", "Real-time Community Board"],
+    projects: ["KRISH AI OS", "ShareBox"],
     libraries: "AnimatePresence, Layout animations",
     fact: "Helps me make layouts feel native and alive through smooth compositor-only motion layers."
   },
@@ -89,27 +89,27 @@ const skillDetailsMap: Record<string, { years: string; projects: string[]; libra
   },
   "FastAPI / Python backend": {
     years: "1.5 Years",
-    projects: ["AI Resume Screening System API"],
-    libraries: "Pydantic models, Async event loops",
-    fact: "Extremely fast API dispatch cycles, serving diagnostic predictions in under 40 milliseconds."
+    projects: ["DocMind AI", "Coastal Guardian", "Smart Attendance System (Flask)"],
+    libraries: "Pydantic models, Async event loops, Flask",
+    fact: "Extremely fast API dispatch cycles, serving RAG and computer vision inference endpoints reliably."
   },
   "Node.js / Express": {
     years: "2 Years",
-    projects: ["Real-time Community Board WebSocket server"],
-    libraries: "Express router, Socket.io channels",
-    fact: "Great for building event-driven WebSocket relays to synchronize multiple concurrent browsers."
+    projects: ["ShareBox Backend API"],
+    libraries: "Express router, JWT Middleware, Cloudinary SDK",
+    fact: "Great for building scalable REST backends, authentication guards, and cloud asset pipelines."
   },
   "SQL (MySQL / Postgres)": {
     years: "2 Years",
-    projects: ["College Database Management Labs", "User Account tables"],
-    libraries: "Relational constraints, joins, indices",
-    fact: "Ensures ACID properties and structured lookups for relational user metadata files."
+    projects: ["DocMind AI (SQLite)", "College Database Management Labs"],
+    libraries: "Relational constraints, joins, indices, SQLite",
+    fact: "Ensures ACID properties and structured lookups for document chunks, chat threads, and user metadata."
   },
   "MongoDB": {
     years: "2 Years",
-    projects: ["Real-time Community Board (NoSQL storage)", "Smart Attendance System (Atlas log)"],
-    libraries: "Mongoose models, Aggregation grids",
-    fact: "Flexible document-based storage models that speed up coordinates reads/writes on fast updates."
+    projects: ["ShareBox (File & Analytics Store)", "Smart Attendance System (Atlas log)"],
+    libraries: "Mongoose models, Aggregation pipelines",
+    fact: "Flexible document-based storage models that power fast metadata queries and analytics tracking."
   },
   "Git & GitHub": {
     years: "3 Years",

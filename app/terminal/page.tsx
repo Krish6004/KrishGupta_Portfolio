@@ -227,9 +227,11 @@ export default function TerminalPage() {
         <div className="space-y-3">
           <p className="text-white font-semibold">Active Repository Projects:</p>
           <div className="space-y-1.5 font-mono text-xs text-neutral-400">
-            <p>&gt; <span className="text-accent-cyan">smart-attendance</span>: biometric FaceNet & MTCNN check-in portal.</p>
-            <p>&gt; <span className="text-accent-cyan">ai-resume-screening</span>: SBERT candidate CV parsing matches.</p>
-            <p>&gt; <span className="text-accent-cyan">community-notice-board</span>: real-time Socket.io workspace canvas.</p>
+            <p>&gt; <span className="text-accent-cyan">docmind-ai</span>: Hybrid RAG platform (Dense + BM25 + RRF) with FastAPI, React, SQLite &amp; Gemini APIs.</p>
+            <p>&gt; <span className="text-accent-cyan">know-your-market</span>: Financial market intelligence with EvolveGCN, PCMCI+, change point detection &amp; LLM explanations.</p>
+            <p>&gt; <span className="text-accent-cyan">sharebox</span>: Secure cloud file-sharing platform with JWT, Cloudinary, QR sharing &amp; analytics (MERN).</p>
+            <p>&gt; <span className="text-accent-cyan">coastal-guardian</span>: Marine pollution detection platform using CLIP, CNN, FastAPI &amp; geo-tagged maps.</p>
+            <p>&gt; <span className="text-accent-cyan">smart-attendance</span>: Face recognition attendance system using OpenCV, Face Recognition, Flask &amp; liveness checks.</p>
           </div>
         </div>
       );

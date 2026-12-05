@@ -47,30 +47,46 @@ export default function DashboardPage() {
       })
       .catch((err) => console.error("Error loading user dashboard:", err));
 
-    // Pinned repositories dummy list (Krish's actual projects list matching portfolio)
+    // Pinned repositories list matching portfolio projects
     setRepos([
       {
-        name: "Smart-Attendance-System",
-        description: "Biometric check-in portal combining FaceNet embeddings, MTCNN horizontal eye-alignment, and blink checks.",
-        stars: 5,
+        name: "DocMind-AI",
+        description: "Production-ready RAG platform with multi-format ingestion, Dense + BM25 + RRF hybrid retrieval, and Gemini API source citations.",
+        stars: 6,
         forks: 2,
         language: "Python",
         url: `https://github.com/${portfolioConfig.github.username}`,
       },
       {
-        name: "AI-Resume-Screening-System",
-        description: "Evaluates PDFs against job templates using Sentence-Transformers embeddings.",
-        stars: 3,
+        name: "Know-Your-Market",
+        description: "Financial market intelligence system using EvolveGCN, PCMCI+, change point detection, and LLM risk explanations.",
+        stars: 5,
         forks: 1,
         language: "Python",
         url: `https://github.com/${portfolioConfig.github.username}`,
       },
       {
-        name: "Realtime-Community-Notice-Board",
-        description: "Sub-100ms multi-client canvas updates utilizing Socket.io and Node backends.",
+        name: "ShareBox",
+        description: "Secure cloud file-sharing platform with JWT authentication, Cloudinary CDN, QR sharing, and analytics dashboard.",
         stars: 4,
         forks: 2,
-        language: "TypeScript",
+        language: "JavaScript",
+        url: `https://github.com/${portfolioConfig.github.username}`,
+      },
+      {
+        name: "Coastal-Guardian",
+        description: "AI-powered marine pollution detection platform using CLIP, CNN, FastAPI, and interactive geo-tagged maps.",
+        stars: 5,
+        forks: 1,
+        language: "Python",
+        url: `https://github.com/${portfolioConfig.github.username}`,
+      },
+      {
+        name: "Smart-Attendance-System",
+        description: "Face recognition attendance portal using OpenCV, Face Recognition, Flask, MTCNN, FaceNet, and MediaPipe liveness checks.",
+        stars: 5,
+        forks: 2,
+        language: "Python",
         url: `https://github.com/${portfolioConfig.github.username}`,
       },
     ]);

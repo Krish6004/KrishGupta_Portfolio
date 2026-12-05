@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { projects, Project } from "@/data/projectsData";
-import { Search, ArrowRight, FolderCode, Layers } from "lucide-react";
+import { Search, ArrowRight, FolderCode, Layers, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCardInteraction } from "@/hooks/useCardInteraction";
 
@@ -15,6 +15,9 @@ interface ProjectCardProps {
 
 function ProjectCard({ project, index, onClick }: ProjectCardProps) {
   const cardRef = useCardInteraction();
+  const hasLiveDemo = Boolean(project.demoUrl && project.demoUrl !== "#");
+  const visibleTech = project.techStack.slice(0, 3);
+  const remainingTechCount = project.techStack.length - visibleTech.length;
 
   return (
     <motion.div
@@ -57,6 +60,16 @@ function ProjectCard({ project, index, onClick }: ProjectCardProps) {
           </span>
         </div>
 
+        {/* Live deployment indicator */}
+        {hasLiveDemo && (
+          <div className="absolute top-3 left-3 z-20">
+            <span className="inline-flex items-center space-x-1.5 rounded bg-black/70 px-2 py-0.5 font-mono text-[9px] text-accent-green border border-accent-green/25">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-green animate-pulse" />
+              <span>LIVE</span>
+            </span>
+          </div>
+        )}
+
         {/* Overlaid category tag */}
         <div className="absolute top-3 right-3 z-20">
           <span className="rounded bg-black/60 px-2 py-0.5 font-mono text-[9px] text-accent-purple border border-white/5">
@@ -65,15 +78,20 @@ function ProjectCard({ project, index, onClick }: ProjectCardProps) {
         </div>
 
         {/* Overlaid tech tags list */}
-        <div className="absolute bottom-3 left-3 flex flex-wrap gap-1 z-20 transition-all duration-300 opacity-80 group-hover:opacity-100">
-          {project.techStack.slice(0, 2).map((tech) => (
+        <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-1 z-20 transition-all duration-300 opacity-85 group-hover:opacity-100">
+          {visibleTech.map((tech) => (
             <span
               key={tech}
-              className="rounded bg-black/60 px-2 py-0.5 font-mono text-[9px] text-accent-cyan border border-white/5"
+              className="rounded bg-black/65 px-2 py-0.5 font-mono text-[9px] text-accent-cyan border border-white/5"
             >
               {tech}
             </span>
           ))}
+          {remainingTechCount > 0 && (
+            <span className="rounded bg-black/65 px-2 py-0.5 font-mono text-[9px] text-neutral-400 border border-white/5">
+              +{remainingTechCount}
+            </span>
+          )}
         </div>
       </div>
 
@@ -88,9 +106,24 @@ function ProjectCard({ project, index, onClick }: ProjectCardProps) {
         </p>
 
         {/* Action Footers: Explore arrow slides slightly on hover */}
-        <div className="flex items-center text-xs font-mono text-accent-cyan pt-2 group-hover:text-white transition-colors duration-300">
-          <span>Explore Case Study</span>
-          <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-2" />
+        <div className="flex items-center justify-between pt-2">
+          <div className="flex items-center text-xs font-mono text-accent-cyan group-hover:text-white transition-colors duration-300">
+            <span>Explore Case Study</span>
+            <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-2" />
+          </div>
+
+          {hasLiveDemo && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center space-x-1 rounded-md border border-accent-cyan/20 bg-accent-cyan/5 px-2.5 py-1 font-mono text-[10px] text-accent-cyan hover:bg-accent-cyan hover:text-black transition-colors duration-200"
+            >
+              <span>Live</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
         </div>
       </div>
     </motion.div>
@@ -103,19 +136,23 @@ export default function Projects() {
   const router = useRouter();
 
   const categories = [
-    "All", "AI", "Machine Learning", "Full Stack", "Web", "NLP", "Hackathon", "College"
+    "All", "AI", "Machine Learning", "Computer Vision", "Full Stack", "Web"
   ];
 
   const filteredProjects = projects.filter((project) => {
-    const matchesCategory = activeCategory === "All" ||
+    const matchesCategory =
+      activeCategory === "All" ||
       project.category === activeCategory ||
-      (activeCategory === "AI" && (project.category === "AI" || project.category === "NLP")) ||
-      (activeCategory === "Machine Learning" && (project.category === "Machine Learning" || project.category === "NLP"));
+      Boolean(project.tags?.includes(activeCategory));
 
+    const term = searchQuery.toLowerCase();
     const matchesSearch =
-      project.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      project.techStack.some((tech) => tech.toLowerCase().includes(searchQuery.toLowerCase()));
+      project.name.toLowerCase().includes(term) ||
+      project.shortDescription.toLowerCase().includes(term) ||
+      project.description.toLowerCase().includes(term) ||
+      project.category.toLowerCase().includes(term) ||
+      project.techStack.some((tech) => tech.toLowerCase().includes(term)) ||
+      Boolean(project.tags?.some((tag) => tag.toLowerCase().includes(term)));
 
     return matchesCategory && matchesSearch;
   });
